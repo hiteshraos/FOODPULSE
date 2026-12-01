@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      India AgriMarket Analytics | Food Prices, Inflation &amp; Variability
+    </title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>
+          Indian Agricultural Price, Inflation &amp; Market Variability Explorer
+        </h1>
+        <p>
+          5-Year Historical Mandi, Yield &amp; Seasonal Volatility Dashboard
+          (2022–2026)
+        </p>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="stateSelect">State</label>
+          <select id="stateSelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="monthSelect">Month</label>
+          <select id="monthSelect"></select>
+        </div>
+        <div class="control-group">
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect">
+            <option value="All">All Categories</option>
+            <option value="Grains">Grains</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Flowers">Flowers</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Historical Multi-Factor Crop Recommendation Banner -->
+      <section class="recommendation-card" id="recommendationCard">
+        <div class="rec-header">
+          <span class="badge" id="recBadge"
+            >Historical Multi-Factor Benchmark</span
+          >
+          <h2 id="recTitle">Loading crop analysis...</h2>
+        </div>
+        <p id="recReason"></p>
+        <div class="kpi-row" id="recKpis"></div>
+      </section>
+
+      <!-- 5 High-Clarity Visualizations -->
+      <section class="charts-grid">
+        <div class="chart-card full-width">
+          <div class="card-head">
+            <h3>
+              1. 5-Year Modal Price Trajectory &amp; Inflation Spread
+              (2022–2026)
+            </h3>
+            <span class="chart-sub"
+              >Zoomed dynamic scale highlights year-over-year price shifts
+              clearly</span
+            >
+          </div>
+          <div id="lineChart" class="chart-box"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-head">
+            <h3>2. Price (₹/Qtl) vs. Yield (kg/ha) Comparison</h3>
+            <span class="chart-sub"
+              >Side-by-side dual-axis bars with direct value labels</span
+            >
+          </div>
+          <div id="barChart" class="chart-box"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-head">
+            <h3>3. Market Arrival Volume Share (%)</h3>
+            <span class="chart-sub"
+              >Proportional supply distribution across selected crops</span
+            >
+          </div>
+          <div id="pieChart" class="chart-box"></div>
+        </div>
+
+        <div class="chart-card full-width">
+          <div class="card-head">
+            <h3>4. Seasonal Price Volatility Heatmap (Month × Crop)</h3>
+            <span class="chart-sub"
+              >Annotated risk cells reveal exact seasonal price spikes</span
+            >
+          </div>
+          <div id="heatmapChart" class="chart-box"></div>
+        </div>
+
+        <div class="chart-card full-width">
+          <div class="card-head">
+            <h3>
+              5. Risk vs. Return Quadrant (Volatility vs. Est. Gross Revenue/Ha)
+            </h3>
+            <span class="chart-sub"
+              >Dashed crosshairs mark category averages; top-left quadrant =
+              highest return with lowest risk</span
+            >
+          </div>
+          <div id="bubbleChart" class="chart-box"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
